@@ -31,8 +31,15 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
+      - name: Get Build ID
+        run: |
+          BUILD_ID=$(eas build:list --platform android --status finished --limit 1 --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const v=JSON.parse(s);const b=Array.isArray(v)?v[0]:(v.builds?.[0] ?? v);if(!b?.id)throw new Error("Build ID not found");console.log(b.id)})')
+          echo "BUILD_ID=$BUILD_ID" >> $GITHUB_ENV
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
       - name: Download APK
-        run: eas build:download --platform android --non-interactive
+        run: eas build:download --build-id "$BUILD_ID" --non-interactive
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
@@ -40,7 +47,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: JAKA-Android-APK
-          path: '**/*.apk'
+          path: "*.apk"
           if-no-files-found: error
           retention-days: 7
           
