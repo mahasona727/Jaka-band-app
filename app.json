@@ -1,4 +1,3 @@
-
 {
   "expo": {
     "name": "JAKA",
@@ -9,6 +8,11 @@
     "android": {
       "package": "com.jaka.terminal",
       "versionCode": 1
+    },
+    "extra": {
+      "eas": {
+        "projectId": "60e5f167-ce0f-420a-a0df-ddc0bcbd08f5"
+      }
     }
   }
 }
